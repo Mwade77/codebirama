@@ -53,11 +53,13 @@
 <div><dt>Ligne G | D</dt><dd id="c-ligne">—</dd></div>
 <div><dt>Moteurs G | D</dt><dd id="c-moteurs">0 | 0</dd></div>
 <div><dt>Tête (servo)</dt><dd id="c-servo">90°</dd></div>
+<div><dt>Lumière</dt><dd id="c-lumiere">80</dd></div>
 <div><dt>LED</dt><dd class="leds"><i id="c-led-rouge" class="r" title="rouge"></i><i id="c-led-jaune" class="j" title="jaune"></i><i id="c-led-verte" class="v" title="verte"></i></dd></div>
 <div><dt>Temps</dt><dd id="c-temps">0.0 s</dd></div>
 </dl>
 <div id="zone-bouton" class="zone-bouton"><button type="button" id="bouton-robot" class="bouton-robot" aria-label="Bouton Départ du robot (appuyer)">Départ</button><small>bouton du robot</small></div>
 </div>
+<label class="zone-lumiere" style="display:flex;align-items:center;gap:6px;font-size:13px;margin:6px 0">🌙 <input type="range" id="curseur-lumiere" min="0" max="100" value="80" aria-label="Lumière autour du robot (0 = nuit, 100 = plein soleil)" style="flex:1"> ☀️</label>
 <p id="c-extra" class="extra" aria-live="polite"></p>
 <pre id="console" class="console" aria-live="polite" aria-label="Messages du robot"></pre>
 </section>
@@ -85,7 +87,7 @@
 <div id="panneau-python" role="tabpanel" aria-labelledby="onglet-python" hidden>
 <div class="barre-prog"><label class="petit fichier">Ouvrir un fichier .py<input type="file" id="ouvrir" accept=".py,.txt,text/plain"></label><button type="button" class="petit" id="telecharger2">Télécharger main.py</button><button type="button" class="petit" id="exemple-main">Exemple : programme « obstacle »</button></div>
 <div class="editeur-code"><div id="numeros" class="numeros" aria-hidden="true"></div><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Code Python du robot"></textarea></div>
-<p class="aide">Les mêmes fonctions que sur le vrai robot : <code>avancer(50, 1)</code>, <code>tourner_droite(50, 0.5)</code>, <code>distance()</code>, <code>led("verte", True)</code>, <code>bip("la")</code>, <code>servo(90)</code>, <code>ligne_gauche()</code>, <code>attendre_bouton()</code>… La liste complète est dans le guide enseignant, fourni aux écoles équipées.</p>
+<p class="aide">Les mêmes fonctions que sur le vrai robot : <code>avancer(50, 1)</code>, <code>tourner_droite(50, 0.5)</code>, <code>distance()</code>, <code>led("verte", True)</code>, <code>bip("la")</code>, <code>servo(90)</code>, <code>ligne_gauche()</code>, <code>lumiere()</code>, <code>attendre_bouton()</code>… La liste complète est dans le guide enseignant, fourni aux écoles équipées.</p>
 </div>
 </section>
 </div>
