@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leçon 2 — Codebirama</title>
+<meta name="description" content="Fiche enseignant : la séquence.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+<div class="wrap">
+<a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="10" width="28" height="22" rx="7" fill="#fdd835"/><circle cx="15" cy="21" r="5" fill="#fff" stroke="#13231a" stroke-width="2.5"/><circle cx="25" cy="21" r="5" fill="#fff" stroke="#13231a" stroke-width="2.5"/><circle cx="15" cy="21" r="2" fill="#13231a"/><circle cx="25" cy="21" r="2" fill="#13231a"/><rect x="18.5" y="3" width="3" height="8" rx="1.5" fill="#fdd835"/><circle cx="20" cy="4" r="3" fill="#e31b23"/></svg><span>Code<b>birama</b></span></a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Menu principal"><a href="index.html">Accueil</a><a href="cours.html" aria-current=page>Le cours</a><a href="simulateur.html">Simulateur</a><a href="kit.html">Le kit</a><a href="ecoles.html">Écoles</a><a href="offres.html">Offres</a><a href="avancement.html">Avancement</a><a href="ressources.html">Ressources</a></nav>
+</div>
+</header>
+<main>
+<section class="pagehead"><div class="wrap"><h1>Leçon 2 — Des ordres dans le bon ordre</h1><p>Un robot exécute les ordres un par un, exactement dans l'ordre où on les donne. À la fin de la séance, chaque équipe a écrit une séquence, l'a testée et a corrigé une erreur.</p></div></section>
+<section class="band"><div class="wrap lesson">
+<div class="facts"><div><b>Âge</b>8–13 ans</div><div><b>Durée</b>50 min</div><div><b>Matériel</b>Planche 2 des cartes (une par équipe), craie ou ruban pour un quadrillage au sol de 5 × 5 cases, robot virtuel si possible</div></div>
+
+<h2>Objectifs</h2>
+<ul>
+<li>Écrire une séquence d'instructions pour atteindre un but.</li>
+<li>Comprendre qu'un robot fait ce qu'on lui dit, pas ce qu'on veut dire.</li>
+<li>Trouver et corriger une erreur (un « bug ») en testant.</li>
+</ul>
+
+<h2>Étapes</h2>
+<ol>
+<li><b>Rappel (5 min)</b> « Qu'est-ce qu'un robot ? » Trois élèves montrent les cartes CAPTEUR, CERVEAU, ACTION de la leçon 1.</li>
+<li><b>Le chemin du marché (15 min)</b> Tracer au sol un quadrillage de 5 × 5 cases avec une case MAISON, une case MARCHÉ et deux cases FLAQUE à éviter (plan sur la planche 2). Chaque équipe pose en ligne ses cartes AVANCER, TOURNER À GAUCHE, TOURNER À DROITE pour emmener le robot de la maison au marché. Un élève d'une autre équipe joue le robot : il lit les cartes une par une et obéit exactement, sans rien deviner. S'il marche dans une flaque, l'équipe cherche la carte fautive : c'est un bug, on le corrige et on recommence.</li>
+<li><b>Le feu tricolore du carrefour (15 min)</b> Dans le <a href="simulateur.html#feu">simulateur, défi « Le feu tricolore »</a>, la classe programme les 3 lumières comme un feu du carrefour du quartier. Les élèves posent d'abord les cartes ALLUMER, ÉTEINDRE, ATTENDRE et BIP dans l'ordre, puis les dictent ; un élève assemble les blocs correspondants (ou l'enseignant colle le code ci-dessous dans l'onglet Python) et lance ▶.</li>
+<li><b>Chasse au bug (10 min)</b> L'enseignant supprime en cachette la ligne <code>led("jaune", False)</code> et relance : le jaune reste allumé avec le rouge. Les équipes cherchent quelle carte manque, la dictent, et on vérifie.</li>
+<li><b>Question de réflexion (5 min)</b> « Pourquoi le robot ne corrige-t-il pas tout seul l'erreur, alors qu'une personne l'aurait fait ? »</li>
+</ol>
+
+<h3>Code du feu tricolore</h3>
+<p>À coller dans <code>main.py</code> (la bibliothèque <code>codebirama</code>, fournie avec le kit, reste à côté) :</p>
+<div class="code"><pre>from codebirama import *
+
+led("verte", True)
+attendre(3)
+led("verte", False)
+led("jaune", True)
+attendre(1)
+led("jaune", False)
+led("rouge", True)
+bip("do")
+attendre(3)
+led("rouge", False)</pre></div>
+
+<h2>Variantes</h2>
+<ul>
+<li>Sans ordinateur : à l'étape 3, trois élèves tiennent chacun une couleur (V, J, R) et lèvent la main en suivant la séquence lue par un camarade, qui compte les secondes à voix haute.</li>
+<li>8–9 ans : chemin du marché sans flaque, puis avec une seule flaque.</li>
+<li>11–13 ans : faire faire au robot un carré dans le <a href="simulateur.html#ronde">défi « La ronde de la cour »</a> avec <code>avancer(50, 4)</code> et <code>tourner_droite(50, 0.5)</code> ; trouver combien de fois il faut répéter les deux cartes.</li>
+</ul>
+<p><b>Réponse attendue à la variante 11–13 ans</b> : 4 fois. Cela prépare la leçon 3 sur la répétition (boucles).</p>
+<p><b>Vérification rapide (2 min)</b> : les élèves remettent dans l'ordre 4 cartes mélangées du feu tricolore.</p>
+
+<h2>Après chaque séance</h2>
+<p>Le relais envoie le jour même un court message WhatsApp au porteur du projet, sans aucun nom d'élève :</p>
+<ol>
+<li>Nombre d'élèves présents (filles / garçons) et leur âge.</li>
+<li>Activités faites : robot humain ou chemin du marché, robot virtuel oui / non.</li>
+<li>Nombre d'équipes qui ont réussi le défi (relier les pièces en leçon 1, atteindre le marché sans flaque en leçon 2).</li>
+<li>Une difficulté et une remarque d'élève qui a marqué.</li>
+<li>Deux ou trois photos des mains, des cartes ou du quadrillage, prises seulement avec l'accord écrit des parents.</li>
+</ol>
+<div class="btns"><a class="btn dark" href="lecon-1.html">Leçon précédente</a><a class="btn ghost" href="cours.html">Retour au cours</a></div>
+</div></section>
+
+</main>
+<footer class="foot">
+<div class="wrap">
+<div>
+<h3>Codebirama</h3>
+<p>Robotique et codage pour les enfants de 8 à 13 ans au Sénégal. Des activités qui marchent avec ou sans ordinateur, en français, avec un lexique en wolof.</p>
+</div>
+<div>
+<h3>Le projet</h3>
+<ul><li><a href="cours.html">Le cours en 12 séances</a></li><li><a href="simulateur.html">Le simulateur</a></li><li><a href="offres.html">Nos offres</a></li><li><a href="kit.html">Le kit</a></li><li><a href="avancement.html">Avancement</a></li></ul>
+</div>
+<div>
+<h3>Participer</h3>
+<ul><li><a href="ecoles.html">Accueillir les ateliers</a></li><li><a href="ressources.html">Télécharger les ressources</a></li><li><a href="ecoles.html#contact">Contact</a></li></ul>
+</div>
+<p class="fine">© 2026 Codebirama. Tous droits réservés. Les leçons 1 et 2 et leurs cartes sont diffusées sous licence <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.fr">CC BY-NC-ND 4.0</a> : usage en classe autorisé, sans modification ni usage commercial. Mis à jour le 7 décembre 2026.</p>
+</div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulateur — Codebirama</title>
+<meta name="description" content="Le simulateur Codebirama : programmer un robot avec des blocs en français, gratuit, sans compte et sans installation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="simulateur/simulateur.css">
+</head>
+<body>
+<header class="top">
+<div class="wrap">
+<a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="10" width="28" height="22" rx="7" fill="#fdd835"/><circle cx="15" cy="21" r="5" fill="#fff" stroke="#13231a" stroke-width="2.5"/><circle cx="25" cy="21" r="5" fill="#fff" stroke="#13231a" stroke-width="2.5"/><circle cx="15" cy="21" r="2" fill="#13231a"/><circle cx="25" cy="21" r="2" fill="#13231a"/><rect x="18.5" y="3" width="3" height="8" rx="1.5" fill="#fdd835"/><circle cx="20" cy="4" r="3" fill="#e31b23"/></svg><span>Code<b>birama</b></span></a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Menu principal"><a href="index.html">Accueil</a><a href="cours.html">Le cours</a><a href="simulateur.html" aria-current=page>Simulateur</a><a href="kit.html">Le kit</a><a href="ecoles.html">Écoles</a><a href="offres.html">Offres</a><a href="avancement.html">Avancement</a><a href="ressources.html">Ressources</a></nav>
+</div>
+</header>
+<main class="sim" id="contenu">
+<section class="sim-defi" aria-labelledby="d-titre">
+<div class="defi-nav">
+<button type="button" class="petit" id="precedent" aria-label="Défi précédent">◀</button>
+<label class="visually-hidden" for="choix-defi">Choisir un défi</label>
+<select id="choix-defi"></select>
+<button type="button" class="petit" id="suivant" aria-label="Défi suivant">▶</button>
+</div>
+<div class="defi-texte">
+<p class="defi-seance" id="d-seance"></p>
+<h1 id="d-titre">Simulateur Codebirama</h1>
+<p id="d-histoire"></p>
+<p class="objectif"><b>Objectif :</b> <span id="d-objectif"></span></p>
+<details><summary>💡 Un indice</summary><p id="d-astuce"></p></details>
+<details id="solution"><summary>Pour l'enseignant : une solution</summary><pre id="d-solution"></pre><button type="button" class="petit" id="voir-solution">Charger cette solution dans l'onglet Python</button></details>
+</div>
+</section>
+
+<div class="sim-grille">
+<section class="sim-scene" aria-label="Le robot et son terrain">
+<div class="barre">
+<button type="button" id="lancer" class="lancer" aria-pressed="false">▶ Lancer</button>
+<button type="button" id="replacer" class="petit">↺ Replacer</button>
+<label class="vit">Vitesse <select id="vitesse"><option value="0.5">× 0,5</option><option value="1" selected>× 1</option><option value="2">× 2</option><option value="4">× 4</option></select></label>
+<button type="button" id="son" class="petit" aria-pressed="true">🔊 Son</button>
+</div>
+<canvas id="scene" width="960" height="640" role="img" aria-label="Vue de dessus du terrain et du robot. Une case du quadrillage mesure 20 cm."></canvas>
+<div id="resultat" class="resultat" role="status" hidden></div>
+<div class="capteurs">
+<dl>
+<div><dt>Distance</dt><dd id="c-distance">—</dd></div>
+<div><dt>Ligne G | D</dt><dd id="c-ligne">—</dd></div>
+<div><dt>Moteurs G | D</dt><dd id="c-moteurs">0 | 0</dd></div>
+<div><dt>Tête (servo)</dt><dd id="c-servo">90°</dd></div>
+<div><dt>LED</dt><dd class="leds"><i id="c-led-rouge" class="r" title="rouge"></i><i id="c-led-jaune" class="j" title="jaune"></i><i id="c-led-verte" class="v" title="verte"></i></dd></div>
+<div><dt>Temps</dt><dd id="c-temps">0.0 s</dd></div>
+</dl>
+<div id="zone-bouton" class="zone-bouton"><button type="button" id="bouton-robot" class="bouton-robot" aria-label="Bouton Départ du robot (appuyer)">Départ</button><small>bouton du robot</small></div>
+</div>
+<p id="c-extra" class="extra" aria-live="polite"></p>
+<pre id="console" class="console" aria-live="polite" aria-label="Messages du robot"></pre>
+</section>
+
+<aside class="sim-palette" aria-label="Les blocs">
+<h2>Les blocs</h2>
+<p class="note-python">Tu écris en Python : les blocs servent dans l'onglet « Blocs ».</p>
+<div id="palette"></div>
+</aside>
+
+<section class="sim-prog" aria-label="Mon programme">
+<div class="onglets" role="tablist">
+<button type="button" role="tab" id="onglet-blocs" aria-selected="true" aria-controls="panneau-blocs">🧩 Blocs</button>
+<button type="button" role="tab" id="onglet-python" aria-selected="false" aria-controls="panneau-python">🐍 Python</button>
+</div>
+<p id="avert-blocs" class="avert" hidden>Revenir aux blocs effacera le code que tu as écrit en Python. Touche encore « Blocs » pour confirmer.</p>
+<div id="panneau-blocs" role="tabpanel" aria-labelledby="onglet-blocs">
+<div class="barre-prog"><b>Mon programme</b> <span id="compte-blocs" class="compte"></span><span class="espace"></span><button type="button" class="petit" id="annuler">↶ Annuler</button><button type="button" class="petit" id="effacer">Tout effacer</button></div>
+<div id="programme" class="programme"></div>
+<details class="apercu"><summary>Voir le code Python de mon programme (pour le vrai robot)</summary>
+<pre id="apercu"></pre>
+<div class="boutons"><button type="button" class="petit" id="copier">Copier</button><button type="button" class="petit" id="telecharger">Télécharger main.py</button><button type="button" class="petit" id="ecrire-python">Continuer en Python</button></div>
+</details>
+</div>
+<div id="panneau-python" role="tabpanel" aria-labelledby="onglet-python" hidden>
+<div class="barre-prog"><label class="petit fichier">Ouvrir un fichier .py<input type="file" id="ouvrir" accept=".py,.txt,text/plain"></label><button type="button" class="petit" id="telecharger2">Télécharger main.py</button><button type="button" class="petit" id="exemple-main">Exemple : programme « obstacle »</button></div>
+<div class="editeur-code"><div id="numeros" class="numeros" aria-hidden="true"></div><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Code Python du robot"></textarea></div>
+<p class="aide">Les mêmes fonctions que sur le vrai robot : <code>avancer(50, 1)</code>, <code>tourner_droite(50, 0.5)</code>, <code>distance()</code>, <code>led("verte", True)</code>, <code>bip("la")</code>, <code>servo(90)</code>, <code>ligne_gauche()</code>, <code>attendre_bouton()</code>… La liste complète est dans le guide enseignant, fourni aux écoles équipées.</p>
+</div>
+</section>
+</div>
+
+<section class="sim-aide">
+<h2>Comment ça marche ?</h2>
+<div class="trois">
+<div><h3>1. Choisir un défi</h3><p>En haut, choisis un défi. Chacun est relié à une séance du cours et à un problème du quartier : école, marché, eau, propreté, jardin.</p></div>
+<div><h3>2. Assembler les blocs</h3><p>Touche un bloc pour l'ajouter à l'endroit marqué <b>▶ ici</b>, ou fais-le glisser. Touche une ligne vide du programme pour déplacer « ici ». Change les nombres en touchant dessus.</p></div>
+<div><h3>3. Lancer et corriger</h3><p>Appuie sur <b>▶ Lancer</b>. Le bloc en cours s'éclaire. Si le robot se trompe, c'est un bug : on le trouve et on le corrige !</p></div>
+</div>
+<p class="reperes"><b>Repères :</b> une case du sol mesure 20 cm. <code>avancer à 50 % pendant 1 s</code> = 1 case. <code>tourner à droite à 50 % pendant 0,5 s</code> = un quart de tour. Sur le vrai robot, ces valeurs changent un peu selon les moteurs et les piles : on les règle en classe.</p>
+<p>Le simulateur est gratuit, sans compte et sans publicité. Il marche sans Internet une fois la page ouverte, et ton travail est gardé dans ce navigateur. Le code Python est le même que celui du vrai robot Codebirama, fourni aux écoles équipées avec sa bibliothèque : voir <a href="offres.html">nos offres</a>. Les défis des séances 9 à 12 et les solutions pour l'enseignant sont réservés aux écoles équipées.</p>
+</section>
+</main>
+<footer class="foot">
+<div class="wrap">
+<div>
+<h3>Codebirama</h3>
+<p>Robotique et codage pour les enfants de 8 à 13 ans au Sénégal. Des activités qui marchent avec ou sans ordinateur, en français, avec un lexique en wolof.</p>
+</div>
+<div>
+<h3>Le projet</h3>
+<ul><li><a href="cours.html">Le cours en 12 séances</a></li><li><a href="simulateur.html">Le simulateur</a></li><li><a href="offres.html">Nos offres</a></li><li><a href="kit.html">Le kit</a></li><li><a href="avancement.html">Avancement</a></li></ul>
+</div>
+<div>
+<h3>Participer</h3>
+<ul><li><a href="ecoles.html">Accueillir les ateliers</a></li><li><a href="ressources.html">Télécharger les ressources</a></li><li><a href="ecoles.html#contact">Contact</a></li></ul>
+</div>
+<p class="fine">© 2026 Codebirama. Tous droits réservés. Les leçons 1 et 2 et leurs cartes sont diffusées sous licence <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.fr">CC BY-NC-ND 4.0</a> : usage en classe autorisé, sans modification ni usage commercial. Mis à jour le 7 décembre 2026.</p>
+</div>
+</footer>
+<script src="assets/site.js"></script>
+<script src="simulateur/python.js"></script>
+<script src="simulateur/blocs.js"></script>
+<script src="simulateur/defis.js"></script>
+<script src="simulateur/sim.js"></script>
+</body>
+</html>

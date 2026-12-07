@@ -1,0 +1,150 @@
+/* VOICE   occasion pour enfants et enseignants : chaleureux, clair, jamais criard
+   IDEA    une affiche d'atelier de quartier au Sénégal : quadrillage du « chemin du marché » tracé à la craie
+   PICTURE le robot Codebirama sur un quadrillage 5 x 5 allant de la maison au marché
+   COLOUR  blanc, encre #13231a, vert #00853f dominant, jaune #fdd835 en soutien, rouge #e31b23 pour l'essentiel
+   TYPE    Baloo 2 (titres) + Nunito Sans (texte)
+   LAYOUT  bandeau vert pleine largeur avec titre et dessin ; sections en bandes alternées ; une colonne sous 600px */
+
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a14);--ink:light-dark(#13231a,#eaf3ec);--soft:light-dark(#4a5d51,#a9bdb0);--green:light-dark(#00853f,#2fb36a);--deep:light-dark(#006b33,#0b3d22);--yellow:#fdd835;--red:light-dark(#d5161e,#ff5a5f);--panel:light-dark(#f3f8f4,#16251c);--line:light-dark(#d5e4d9,#2a3d31);--chalk:light-dark(#fffbe6,#1c2a20)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img,svg{max-width:100%}
+a{color:var(--green);text-underline-offset:3px}
+a:hover{color:var(--red)}
+h1,h2,h3{font-family:"Baloo 2","Nunito Sans",system-ui,sans-serif;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5.4vw,54px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:700}
+h3{font-size:21px;font-weight:700}
+p{margin:0 0 1em;max-width:68ch}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(32px,5vw,68px);padding-inline:max(5vw,16px)}
+.band.tint{background:var(--panel)}
+.band.yellow{background:var(--yellow);color:#13231a}
+.band.yellow a{color:#13231a}
+
+/* En-tête */
+.top{position:sticky;top:0;z-index:10;background:var(--deep);color:#fff;padding-inline:max(5vw,16px)}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:800 24px/1 "Baloo 2",sans-serif}
+.logo svg{width:34px;height:34px}
+.logo span b{color:var(--yellow)}
+.nav{display:flex;flex-wrap:wrap;gap:2px 4px;margin-left:auto}
+.nav a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:700;font-size:16px}
+.nav a:hover{background:rgba(255,255,255,.12);color:#fff}
+.nav a[aria-current=page]{background:var(--yellow);color:#13231a}
+.menu{display:none;margin-left:auto;background:none;border:2px solid rgba(255,255,255,.5);color:#fff;border-radius:10px;font:700 16px "Nunito Sans",sans-serif;padding:8px 14px;min-height:44px}
+@media(max-width:860px){.menu{display:block}.nav{display:none;width:100%;padding-bottom:12px}.nav.open{display:flex;flex-direction:column}.nav a{padding:12px}}
+
+/* Bandeau d'accueil */
+.hero{background:var(--green);color:#fff;padding-inline:max(5vw,16px);padding-block:clamp(28px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{color:#fff}
+.hero p{font-size:19px;color:#f1fff5}
+.hero .fig{aspect-ratio:1/1;max-height:520px}
+.hero .fig svg{width:100%;height:100%}
+.pagehead{background:var(--green);color:#fff;padding-inline:max(5vw,16px);padding-block:clamp(26px,4vw,48px)}
+.pagehead h1{color:#fff;margin-bottom:.2em}
+.pagehead p{color:#f1fff5;font-size:19px;margin:0}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .fig{max-height:380px;order:-1}}
+
+/* Boutons */
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:12px;background:var(--yellow);color:#13231a;font-weight:800;text-decoration:none;border:2px solid var(--yellow)}
+.btn:hover{background:#fff;color:#13231a;border-color:#fff}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn.ghost:hover{background:rgba(255,255,255,.15);color:inherit}
+.btn.dark{background:var(--deep);border-color:var(--deep);color:#fff}
+.btn.dark:hover{background:var(--red);border-color:var(--red);color:#fff}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+
+/* Chiffres */
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:16px;margin-top:8px}
+.figs div{border-top:4px solid #13231a;padding-top:10px}
+.figs b{display:block;font:800 clamp(34px,4vw,46px)/1 "Baloo 2",sans-serif;white-space:nowrap}
+.figs span{font-size:16px}
+
+/* Grilles et cartes */
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(15em,1fr))}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:820px){.grid.three{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:22px}
+.band.tint .card{background:var(--bg)}
+.card h3{margin-top:0}
+.card p:last-child{margin-bottom:0}
+a.card{display:block;color:inherit;text-decoration:none}
+a.card:hover{border-color:var(--green)}
+a.card .more{color:var(--green);font-weight:800}
+.mod{border-radius:16px;padding:22px;color:#fff}
+.mod.a{background:var(--green)}
+.mod.b{background:#c98a00;color:#13231a}
+.mod.c{background:var(--red)}
+.mod h3{margin:0}
+.mod .n{font:800 15px "Nunito Sans",sans-serif;opacity:.9}
+.mod ul{margin:.6em 0 0;padding-left:1.1em}
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}}
+
+/* Tableaux */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:800;background:var(--panel)}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.modrow td{background:var(--chalk);font-weight:800}
+.tag{display:inline-block;white-space:nowrap;font-size:14px;font-weight:800;padding:2px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
+.tag.ok{background:var(--green);border-color:var(--green);color:#fff}
+.tag.now{background:var(--yellow);border-color:var(--yellow);color:#13231a}
+@media(max-width:600px){table{font-size:14px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 8.5em;text-align:start}.stack td::before{content:attr(data-l);float:left;width:8em;margin-left:-8.5em;font-weight:800;color:var(--soft)}.stack td:empty{display:none}}
+
+/* Fiches de leçon */
+.lesson{max-width:820px}
+.lesson ol>li,.lesson ul>li{margin-bottom:.6em}
+.facts{display:flex;flex-wrap:wrap;gap:10px 24px;padding:14px 18px;border-radius:14px;background:var(--chalk);border:2px dashed var(--line);margin:0 0 1.2em}
+.facts b{display:block;font-size:14px;color:var(--soft)}
+.note{border-left:5px solid var(--yellow);background:var(--chalk);padding:14px 18px;border-radius:0 12px 12px 0;margin:0 0 1.2em}
+.code{position:relative;margin:0 0 1.2em}
+pre{overflow-x:auto;background:#13231a;color:#e8f5ec;padding:18px;border-radius:14px;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+.copy{position:absolute;top:8px;right:8px;min-height:36px;padding:4px 12px;border-radius:8px;border:0;background:var(--yellow);color:#13231a;font:800 14px "Nunito Sans",sans-serif;cursor:pointer}
+
+/* Avancement */
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:12px 16px;border-radius:12px;background:var(--bg);border:2px solid var(--line)}
+.steps li.ok{border-color:var(--green)}
+.steps li .dot{width:26px;height:26px;border-radius:50%;border:3px solid var(--line);margin-top:2px}
+.steps li.ok .dot{background:var(--green);border-color:var(--green)}
+.steps li.now .dot{background:var(--yellow);border-color:#c98a00}
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:8px 0 0}
+.road div{padding:16px 16px 18px;border-top:10px solid var(--line);position:relative}
+.road div.on{border-top-color:var(--yellow)}
+.road div b{display:block;font:800 20px/1.1 "Baloo 2",sans-serif}
+.road div span{display:block;font-size:15px;color:var(--soft);white-space:nowrap}
+@media(max-width:760px){.road{grid-template-columns:minmax(0,1fr)}.road div{border-top:0;border-left:10px solid var(--line)}.road div.on{border-left-color:var(--yellow)}}
+
+/* Téléchargements */
+.dl{display:grid;gap:12px}
+.dl a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 18px;border-radius:14px;border:2px solid var(--line);color:inherit;text-decoration:none;background:var(--bg)}
+.dl a:hover{border-color:var(--green)}
+.dl .ext{font:800 13px ui-monospace,monospace;background:var(--green);color:#fff;border-radius:8px;padding:6px 8px;white-space:nowrap}
+.dl small{display:block;color:var(--soft);font-size:15px}
+.dl .go{font-weight:800;color:var(--green);white-space:nowrap}
+
+/* Pied de page */
+.foot{background:#13231a;color:#d6e6db;padding-inline:max(5vw,16px);padding-block:36px}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:24px}
+.foot a{color:#fff}
+.foot h3{color:var(--yellow);font-size:18px}
+.foot ul{list-style:none;padding:0;margin:0}
+.foot li{margin-bottom:6px}
+.foot .fine{grid-column:1/-1;border-top:1px solid #2d4436;padding-top:14px;font-size:14px;color:#9fb6a6}
+@media(max-width:700px){.foot .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.bot{animation:roll 6s ease-in-out infinite alternate}}
+@keyframes roll{from{transform:translate(0,0)}to{transform:translate(0,-6px)}}
+@media print{.top,.foot,.copy,.btns{display:none}.pagehead{background:none;color:#000}.pagehead h1,.pagehead p{color:#000}}
+.band.yellow th{background:rgba(255,255,255,.55)}
+.band.yellow td,.band.yellow th{border-bottom-color:rgba(19,35,26,.2)}
+.band.yellow .tag{background:#fff}
+.nw{white-space:nowrap}

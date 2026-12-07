@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leçon 1 — Codebirama</title>
+<meta name="description" content="Fiche enseignant : le robot, c'est quoi ?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+<div class="wrap">
+<a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="10" width="28" height="22" rx="7" fill="#fdd835"/><circle cx="15" cy="21" r="5" fill="#fff" stroke="#13231a" stroke-width="2.5"/><circle cx="25" cy="21" r="5" fill="#fff" stroke="#13231a" stroke-width="2.5"/><circle cx="15" cy="21" r="2" fill="#13231a"/><circle cx="25" cy="21" r="2" fill="#13231a"/><rect x="18.5" y="3" width="3" height="8" rx="1.5" fill="#fdd835"/><circle cx="20" cy="4" r="3" fill="#e31b23"/></svg><span>Code<b>birama</b></span></a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Menu principal"><a href="index.html">Accueil</a><a href="cours.html" aria-current=page>Le cours</a><a href="simulateur.html">Simulateur</a><a href="kit.html">Le kit</a><a href="ecoles.html">Écoles</a><a href="offres.html">Offres</a><a href="avancement.html">Avancement</a><a href="ressources.html">Ressources</a></nav>
+</div>
+</header>
+<main>
+<section class="pagehead"><div class="wrap"><h1>Leçon 1 — Le robot, c'est quoi ?</h1><p>Un robot sent, réfléchit et agit. À la fin de la séance, chaque élève reconnaît ces trois parties sur un objet et sur le robot Codebirama.</p></div></section>
+<section class="band"><div class="wrap lesson">
+<div class="facts"><div><b>Âge</b>8–13 ans</div><div><b>Durée</b>50 min</div><div><b>Matériel</b>Planche 1 des cartes (une par équipe), 3 chaises ou cartables comme obstacles, robot virtuel si possible</div></div>
+
+<h2>Avant la séance</h2>
+<ul>
+<li><b>Groupes</b> : équipes de 3 élèves, avec des rôles qui tournent à chaque activité.</li>
+<li><b>Cartes débranchées</b> : imprimer les pages de la leçon dans <a href="ressources/cartes-debranchees.pdf">cartes-debranchees.pdf</a> (3 pages par leçon) en noir et blanc, une série par équipe, et découper les cartes.</li>
+<li><b>Robot virtuel</b> (si un ordinateur ou un téléphone est disponible) : ouvrir le <a href="simulateur.html">robot virtuel</a> et vérifier qu'il démarre en cliquant sur ▶. Un seul écran pour la classe suffit, idéalement projeté.</li>
+<li><b>Sans ordinateur ni courant</b> : sauter la partie « Robot virtuel » et prolonger l'activité débranchée ; la séance reste complète.</li>
+</ul>
+<p class="note">Les élèves ne tapent pas le code eux-mêmes en séances 1 et 2 : ils le dictent à partir des cartes et l'enseignant le tape. L'éditeur à blocs viendra plus tard.</p>
+
+<h2>Objectifs</h2>
+<ul>
+<li>Distinguer les capteurs (les sens), le cerveau (la carte électronique) et les actionneurs (les muscles : moteurs, lumière, son).</li>
+<li>Expliquer qu'un robot suit une règle : « si je vois… alors je fais… ».</li>
+<li>Travailler en équipe en respectant un rôle.</li>
+</ul>
+
+<h2>Étapes</h2>
+<ol>
+<li><b>Robot ou pas ? (10 min)</b> Distribuer les 8 cartes « objets » de la planche 1 : ventilateur, porte automatique de supermarché, pompe d'eau solaire du jardin, calculatrice, vélo, feu tricolore, téléphone, lampe solaire automatique. Chaque équipe range ses cartes en deux tas : « robot » et « pas robot ». Mise en commun : on ne garde dans « robot » que les objets qui sentent quelque chose et agissent seuls. Exemple à dire : « le chauffeur de car rapide voit la route avec ses yeux, réfléchit, et tourne le volant ».</li>
+<li><b>Le robot humain (15 min)</b> Dans chaque équipe, un élève porte la carte CAPTEUR, un la carte CERVEAU, un la carte ACTION. Le Capteur regarde devant et dit seulement « obstacle » ou « libre ». Le Cerveau applique la règle écrite sur sa carte : « Si obstacle, alors tourne. Sinon, avance ». L'Action marche les yeux fermés et obéit seulement au Cerveau. Après 2 minutes, les rôles tournent.</li>
+<li><b>Le robot virtuel (15 min)</b> Projeter le <a href="simulateur.html#libre">simulateur Codebirama</a>, défi « Bac à sable ». Dans l'onglet Python, charger « Exemple : programme obstacle », lancer ▶ puis appuyer sur le bouton Départ : les élèves nomment ce qu'ils voient ou entendent (lumières, son, tête qui tourne, rayon du capteur). Un élève touche le sol pour poser une caisse devant le robot. Avant chaque essai, la classe prédit ce que le robot va faire, puis vérifie.</li>
+<li><b>Je relie (5 min)</b> Sur le dessin du robot (planche 1), chaque élève relie chaque pièce à CAPTEUR, CERVEAU ou ACTION.</li>
+<li><b>Question de réflexion (5 min)</b> « Quel objet de ta maison ou de ton quartier pourrait devenir un robot ? De quel capteur aurait-il besoin ? »</li>
+</ol>
+
+<h2>Variantes</h2>
+<ul>
+<li>Sans ordinateur : remplacer l'étape 3 par un deuxième tour du robot humain avec une nouvelle règle inventée par l'équipe.</li>
+<li>8–9 ans : faire le robot humain en entier ensemble devant la classe avant les équipes.</li>
+<li>11–13 ans : chaque équipe écrit sa propre règle « Si… alors… sinon… » et la fait jouer par une autre équipe.</li>
+</ul>
+<p><b>Réponses attendues</b> : capteurs = capteur de distance, capteurs de ligne, bouton ; cerveau = carte Pico ; actions = moteurs, servo, lumières, buzzer.</p>
+<p><b>Vérification rapide (2 min)</b> : l'enseignant montre une carte objet ou une pièce du robot ; les élèves lèvent 1 doigt pour CAPTEUR, 2 pour CERVEAU, 3 pour ACTION.</p>
+<div class="btns"><a class="btn dark" href="lecon-2.html">Leçon suivante : la séquence</a><a class="btn ghost" href="cours.html">Retour au cours</a></div>
+</div></section>
+
+</main>
+<footer class="foot">
+<div class="wrap">
+<div>
+<h3>Codebirama</h3>
+<p>Robotique et codage pour les enfants de 8 à 13 ans au Sénégal. Des activités qui marchent avec ou sans ordinateur, en français, avec un lexique en wolof.</p>
+</div>
+<div>
+<h3>Le projet</h3>
+<ul><li><a href="cours.html">Le cours en 12 séances</a></li><li><a href="simulateur.html">Le simulateur</a></li><li><a href="offres.html">Nos offres</a></li><li><a href="kit.html">Le kit</a></li><li><a href="avancement.html">Avancement</a></li></ul>
+</div>
+<div>
+<h3>Participer</h3>
+<ul><li><a href="ecoles.html">Accueillir les ateliers</a></li><li><a href="ressources.html">Télécharger les ressources</a></li><li><a href="ecoles.html#contact">Contact</a></li></ul>
+</div>
+<p class="fine">© 2026 Codebirama. Tous droits réservés. Les leçons 1 et 2 et leurs cartes sont diffusées sous licence <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.fr">CC BY-NC-ND 4.0</a> : usage en classe autorisé, sans modification ni usage commercial. Mis à jour le 7 décembre 2026.</p>
+</div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
