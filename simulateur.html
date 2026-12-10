@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:wght@400;700;800&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="simulateur/simulateur.css">
+<link rel="stylesheet" href="simulateur/tuuti.css">
 </head>
 <body>
 <header class="top">
@@ -20,6 +21,7 @@
 </div>
 </header>
 <main class="sim" id="contenu">
+<div class="modes" role="group" aria-label="Choisir le mode du simulateur"><button type="button" data-mode="codeur" aria-pressed="true">🧑🏾‍💻 Codeur : blocs et Python<small>8–13 ans · le robot Codebirama</small></button><button type="button" data-mode="tuuti" aria-pressed="false">🧒🏾 Tuuti : la grille et les flèches<small>4–7 ans · tapis de 6 × 6 cases de 20 cm</small></button></div>
 <section class="sim-defi" aria-labelledby="d-titre">
 <div class="defi-nav">
 <button type="button" class="petit" id="precedent" aria-label="Défi précédent">◀</button>
@@ -100,6 +102,7 @@
 <p class="reperes"><b>Repères :</b> une case du sol mesure 20 cm. <code>avancer à 50 % pendant 1 s</code> = 1 case. <code>tourner à droite à 50 % pendant 0,5 s</code> = un quart de tour. Sur le vrai robot, ces valeurs changent un peu selon les moteurs et les piles : on les règle en classe.</p>
 <p>Le simulateur est gratuit, sans compte et sans publicité. Il marche sans Internet une fois la page ouverte, et ton travail est gardé dans ce navigateur. Le code Python est le même que celui du vrai robot Codebirama, fourni aux écoles équipées avec sa bibliothèque : voir <a href="offres.html">nos offres</a>. Les défis des séances 9 à 12 et les solutions pour l'enseignant sont réservés aux écoles équipées.</p>
 </section>
+<section id="tuuti" class="tuuti" hidden aria-label="Mode grille Tuuti"></section>
 </main>
 <footer class="foot">
 <div class="wrap">
@@ -122,6 +125,8 @@
 <script src="simulateur/python.js"></script>
 <script src="simulateur/blocs.js"></script>
 <script src="simulateur/defis.js"></script>
+<script src="simulateur/tuuti-defis.js"></script>
+<script src="simulateur/tuuti.js"></script>
 <script src="simulateur/sim.js"></script>
 </body>
 </html>
