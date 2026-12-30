@@ -16,7 +16,7 @@
   const NOTES = [['do', 'do'], ['re', 'ré'], ['mi', 'mi'], ['fa', 'fa'], ['sol', 'sol'], ['la', 'la'], ['si', 'si'], ['do2', 'do aigu']];
   const COULEURS = [['rouge', 'rouge'], ['jaune', 'jaune'], ['verte', 'verte']];
   const CONDITIONS = [
-    ['distance', 'distance (cm)'], ['lg', 'ligne gauche voit noir'], ['ld', 'ligne droite voit noir'],
+    ['distance', 'distance (cm)'], ['lumiere', 'lumière (0 à 100)'], ['lg', 'ligne gauche voit noir'], ['ld', 'ligne droite voit noir'],
     ['lgb', 'ligne gauche voit blanc'], ['ldb', 'ligne droite voit blanc'], ['bouton', 'bouton appuyé'], ['compteur', 'compteur'],
   ];
   const OPERATEURS = [['<', '<'], ['>', '>'], ['==', '='], ['>=', '≥'], ['<=', '≤']];
@@ -25,12 +25,13 @@
   const choix = (nom, options, def) => ({ f: nom, k: 'sel', options, def: def ?? options[0][0] });
   const condition = [
     choix('c', CONDITIONS, 'distance'),
-    { ...choix('op', OPERATEURS, '<'), si: b => b.c === 'distance' || b.c === 'compteur' },
-    { ...num('n', 20), si: b => b.c === 'distance' || b.c === 'compteur' },
+    { ...choix('op', OPERATEURS, '<'), si: b => b.c === 'distance' || b.c === 'lumiere' || b.c === 'compteur' },
+    { ...num('n', 20), si: b => b.c === 'distance' || b.c === 'lumiere' || b.c === 'compteur' },
   ];
   function pyCondition(b) {
     switch (b.c) {
       case 'distance': return `distance() ${b.op} ${n(b.n, 20)}`;
+      case 'lumiere': return `lumiere() ${b.op} ${n(b.n, 30)}`;
       case 'compteur': return `compteur ${b.op} ${n(b.n, 0)}`;
       case 'lg': return 'ligne_gauche()';
       case 'ld': return 'ligne_droite()';
@@ -59,7 +60,7 @@
     bip: { cat: 'lum', m: ['bip : note', choix('note', NOTES, 'la'), 'pendant', num('d', 0.3, { min: 0 }), 's'], py: b => `bip(${texte(b.note)}, ${n(b.d, 0.3)})` },
 
     servo: { cat: 'capt', m: ['tourner la tête (servo) à', num('a', 90, { min: 0, max: 180 }), '°'], py: b => `servo(${n(b.a, 90)})` },
-    afficher: { cat: 'capt', m: ['afficher', choix('quoi', [['distance', 'la distance'], ['lignes', 'les capteurs de ligne'], ['compteur', 'le compteur']])], py: b => b.quoi === 'lignes' ? 'print("ligne gauche :", ligne_gauche(), "| ligne droite :", ligne_droite())' : b.quoi === 'compteur' ? 'print("compteur =", compteur)' : 'print("distance =", distance(), "cm")' },
+    afficher: { cat: 'capt', m: ['afficher', choix('quoi', [['distance', 'la distance'], ['lumiere', 'la lumière'], ['lignes', 'les capteurs de ligne'], ['compteur', 'le compteur']])], py: b => b.quoi === 'lignes' ? 'print("ligne gauche :", ligne_gauche(), "| ligne droite :", ligne_droite())' : b.quoi === 'compteur' ? 'print("compteur =", compteur)' : b.quoi === 'lumiere' ? 'print("lumière =", lumiere())' : 'print("distance =", distance(), "cm")' },
     message: { cat: 'capt', m: ['afficher le message', { f: 't', k: 'txt', def: 'Bonjour !' }], py: b => `print(${texte(b.t)})` },
 
     attendre: { cat: 'ctrl', m: ['attendre', num('s', 1, { min: 0 }), 's'], py: b => `attendre(${n(b.s, 1)})` },

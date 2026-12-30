@@ -70,6 +70,7 @@
       arretDepuis: 0, parcouru: 0, tempsProgramme: 0, bipsApresArret: 0, appuisBouton: 0,
       ledRougeAvant5: false, ledRougeApres5: false,
       poubelleReussites: 0, poubelleErreur: null, poubelle: { phase: null, depuis: 0, evalue: false, ouvertOk: false },
+      lampeReussites: 0, lampeErreur: null, lampe: { phase: null, depuis: 0, evalue: false },
       get segments() { return this.ledEnCours ? this.segmentsLed.concat([{ couleur: this.ledEnCours, duree: tSim - this.ledDepuis }]) : this.segmentsLed; },
       zoneActuelle: id => {
         const z = monde.zones.find(z => z.id === id);
@@ -220,6 +221,30 @@
       if (etat.appuisBouton < 5) etat.ledRougeAvant5 = true; else etat.ledRougeApres5 = true;
     }
     if (defi.id === 'poubelle') suivrePoubelle(dt);
+    if (defi.id === 'lampe') suivreLampe(dt);
+  }
+
+  /* ---------- Capteur de lumière (photorésistance sur GP26) ---------- */
+  // 0 = nuit noire, 100 = plein soleil. Un défi peut faire varier la lumière avec le temps (defi.lumiere(t)).
+  let lumiereManuelle = 80;
+  function lumiereActuelle() {
+    return defi && defi.lumiere ? defi.lumiere(tSim) : lumiereManuelle;
+  }
+
+  function suivreLampe(dt) {
+    const L = lumiereActuelle();
+    const phase = L < 20 ? 'nuit' : L > 40 ? 'jour' : null;
+    const p = etat.lampe;
+    if (phase !== p.phase) { p.phase = phase; p.depuis = 0; p.evalue = false; }
+    p.depuis += dt;
+    if (!prog || prog.fini || !phase || p.evalue || p.depuis < 1) return;
+    p.evalue = true;
+    const allumee = robot.leds.jaune;
+    if (phase === 'nuit' && allumee || phase === 'jour' && !allumee) { etat.lampeReussites++; etat.lampeErreur = null; }
+    else {
+      etat.lampeReussites = 0;
+      etat.lampeErreur = phase === 'nuit' ? "Il fait nuit mais la lampe (LED jaune) reste éteinte." : "Il fait jour mais la lampe (LED jaune) reste allumée : elle gaspille l'énergie.";
+    }
   }
 
   function suivrePoubelle(dt) {
@@ -316,6 +341,7 @@
       robot.rayon = { ...r, t: tSim };
       return r.d > PORTEE ? 999 : Math.round(r.d);
     });
+    def('lumiere', [], function* () { yield 0.001; return Math.round(lumiereActuelle()); });
     def('ligne_gauche', [], function* () { return capteursLigne().g; });
     def('ligne_droite', [], function* () { return capteursLigne().d; });
     def('servo', [['angle']], function* ({ angle }, l) { robot.servoCible = Math.max(0, Math.min(180, Math.trunc(nombre(angle, "L'angle", l)))); });
@@ -581,6 +607,13 @@
       if (robot.rayon.d <= PORTEE) { ctx.fillStyle = '#e31b23'; ctx.beginPath(); ctx.arc(robot.rayon.x, robot.rayon.y, 1.3, 0, 7); ctx.fill(); }
     }
     if (defi.id === 'poubelle') dessinerPoubelle();
+    const nuit = 1 - lumiereActuelle() / 100;
+    if (nuit > 0.05) { ctx.fillStyle = `rgba(10,20,60,${(nuit * 0.55).toFixed(3)})`; ctx.fillRect(0, 0, LARGEUR, HAUTEUR); }
+    if (robot.leds.jaune && nuit > 0.3) {
+      const g = ctx.createRadialGradient(robot.x, robot.y, 2, robot.x, robot.y, 45);
+      g.addColorStop(0, 'rgba(255,220,90,.55)'); g.addColorStop(1, 'rgba(255,220,90,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(robot.x, robot.y, 45, 0, 7); ctx.fill();
+    }
     dessinerRobot();
   }
 
@@ -712,9 +745,15 @@
     $('#c-ligne').textContent = `${cl.g ? 'noir' : 'blanc'} | ${cl.d ? 'noir' : 'blanc'}`;
     $('#c-moteurs').textContent = `${robot.mg} | ${robot.md}`;
     $('#c-servo').textContent = Math.round(robot.servo) + '°';
+    const L = Math.round(lumiereActuelle());
+    $('#c-lumiere').textContent = L + (L < 20 ? ' 🌙' : L > 60 ? ' ☀️' : '');
+    const curseur = $('#curseur-lumiere');
+    curseur.disabled = !!(defi && defi.lumiere);
+    if (curseur.disabled) curseur.value = L;
     for (const c of ['rouge', 'jaune', 'verte']) $('#c-led-' + c).classList.toggle('on', robot.leds[c]);
     $('#c-temps').textContent = tSim.toFixed(1) + ' s';
     if (defi && defi.id === 'fontaine') $('#c-extra').textContent = `Seaux comptés par la fontaine : ${etat.appuisBouton}`;
+    else if (defi && defi.id === 'lampe') $('#c-extra').textContent = `Bonnes réactions de la lampe : ${etat.lampeReussites} / 3`;
     else if (defi && defi.id === 'poubelle') $('#c-extra').textContent = `Ouvertures réussies : ${etat.poubelleReussites} / 3`;
     else if (defi && defi.id === 'balayeur') $('#c-extra').textContent = `${Math.min(30, etat.tempsProgramme).toFixed(0)} s / 30 s · ${Math.round(etat.parcouru)} cm / 300 cm · chocs : ${etat.bosses}`;
     else $('#c-extra').textContent = etat.bosses ? `Chocs : ${etat.bosses}` : '';
@@ -899,6 +938,7 @@
     boutonEnfonce = true; bouton.classList.add('appuye');
   };
   const relacher = () => { boutonEnfonce = false; bouton.classList.remove('appuye'); };
+  $('#curseur-lumiere').addEventListener('input', e => { lumiereManuelle = +e.target.value; majCapteurs(); dessiner(); });
   bouton.addEventListener('pointerdown', appuyer);
   bouton.addEventListener('pointerup', relacher);
   bouton.addEventListener('pointerleave', relacher);
